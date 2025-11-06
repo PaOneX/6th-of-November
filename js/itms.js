@@ -1,6 +1,7 @@
 
 let ItemsList =[];
 
+window.onload = loadItems;
 function addItems() {
     Swal.fire({
         title: "Done!",
@@ -28,6 +29,11 @@ function addItems() {
   console.log(items);
   ItemsList.push(items);
   console.log();
+
+
+  localStorage.setItem("items",JSON.stringify(ItemsList));  
+
+
   loadItems();
 
  
@@ -44,9 +50,15 @@ function loadItems(){
             <th>Stock</th>
           
         </tr>
-    `
+    `;
 
-    ItemsList.forEach(items => {
+     let localStorageItemList = localStorage.getItem("items");
+        console.log(JSON.parse(localStorageItemList));
+        
+        let localtItems = JSON.parse(localStorageItemList);
+
+
+    localtItems.forEach(items => {
         body += `
         <tr>
             <td>${items.name}</td>
