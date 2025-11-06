@@ -1,34 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Customer Form</title>
+
+    <!-- Bootstrap CSS (cdn) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <table>
-        <tr>
-            <td>Name</td>
-            <td><input type="text" id="txtName"></td>
-        </tr>
-        <tr>
-            <td>Email</td>
-            <td><input type="text" id="txtEmail"></td>
-        </tr>
-        <tr>
-            <td>Phone</td>
-            <td><input type="text" id="txtPhone"></td>
-        </tr>
 
-        <tr>
-            <td><input type="button" onclick="addCustomer();" value="Submit"></td>
-        </tr>
-    </table>
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="dashboard.html">
+                <span class="brand-mark">DB</span>
+                <span class="ms-2">Dashboard</span>
+            </a>
 
-    <p id="lblName"></p>
-    <p id="lblEmail"></p>
-    <p id="lblPhone"></p>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-    <script src="app.js"></script>
-</body>  
+            <div class="collapse navbar-collapse" id="siteNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="items.html">Items</a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-3">
+                        <a class="nav-link p-0 d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <span class="user-avatar">JD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Sign out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="card main-panel col-8 mx-auto my-4 p-4">
+            <h1 class="fw-bold mb-3 h3 text-center accent-title">Customer Form</h1>
+
+            <table class="table table-borderless form-table mb-3">
+                <tr>
+                    <td>Name:</td>
+                    <td><input type="text" id="txtName" name="name" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" id="txtEmail" name="email" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td>Phone:</td>
+                    <td><input type="tel" id="txtPhone" name="phone" class="form-control"></td>
+                </tr>
+            </table>
+
+            <div>
+                <button type="button" onclick="addCustomer()" class="btn btn-primary w-100">Submit</button>
+            </div>
+
+            <hr class="my-4">
+
+            <h2 class="fw-semibold mt-2 mb-3 accent-subtitle text-center">View Customers</h2>
+            <div class="table-responsive">
+                <table id="tblCustomerList" class="table table-striped table-bordered mb-0">
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/customer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
 </html>
